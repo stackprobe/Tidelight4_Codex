@@ -51,7 +51,7 @@ sample.steps.at(-1).text = "END";
 sample.steps.push({ id: "after_end", type: "dialogue", speaker: null, text: "invalid" });
 assert.throws(() => scenario.validatePart(sample, sample.id, catalog), /末尾/);
 
-const saveKey = "mortememento_bo0mse";
+const saveKey = "tidelight4_Codex";
 
 async function boot({ storage, href = "http://localhost/", manualTyping = false, failedImages = false } = {}) {
   const elements = new Map();
@@ -129,7 +129,7 @@ async function boot({ storage, href = "http://localhost/", manualTyping = false,
     async decode() { if (failedImages) throw new Error("network"); assert.ok(existsSync(new URL(this.src)), `Missing image ${this.src}`); }
   }
   context = vm.createContext({
-    document: doc, URL, Image, TextEncoder,
+    document: doc, URL, Image,
     setTimeout(callback, delay) {
       timers.set(++timerId, { callback, at: now + delay });
       return timerId;
@@ -237,10 +237,12 @@ for (const location of [
 console.log("読めないセーブ OK: 破損、存在しないパート、存在しない場面から冒頭へ。");
 
 const nested = await boot({ storage: typing.storage, href: "http://localhost/DocRoot/index.html" });
-assert.ok(nested.el("continue").disabled);
+await nested.click("continue");
+assert.equal(nested.el("line").textContent, resumedText);
+await nested.click("home");
 await nested.click("start");
-assert.equal(JSON.parse(nested.storage.get("mortememento_ekdy11")).stepId, firstDialogue.id);
-assert.equal(nested.storage.get(saveKey), typing.storage.get(saveKey));
+assert.deepEqual([...nested.storage.keys()], [saveKey]);
+assert.equal(JSON.parse(nested.storage.get(saveKey)).stepId, firstDialogue.id);
 
 let checkpoints = 0;
 const restoredDialogues = new Set();

@@ -1,10 +1,8 @@
 const StoryWalkSave = (() => {
   "use strict";
 
-  const directory = new URL(".", location.href).pathname;
   const canSave = location.protocol === "http:" || location.protocol === "https:";
-  const key = "mortememento_" + Array.from(new TextEncoder().encode(directory))
-    .reduce((hash, byte) => Math.imul(hash ^ byte, 16777619), 2166136261).toString(36);
+  const key = "tidelight4_Codex";
 
   function readSave() {
     if (!canSave) return null;
