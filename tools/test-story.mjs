@@ -9,10 +9,9 @@ const root = new URL("../DocRoot/", import.meta.url);
 const source = path => readFileSync(new URL(path, root), "utf8");
 const data = path => scenario.parseData(/^\s*StoryWalkScenario\.register\(([\s\S]*)\);\s*$/.exec(source(`data/${path}`))[1]);
 const manifest = data("manifest.js");
-const parts = Object.fromEntries(Object.entries(manifest.parts).map(([id, entry]) => {
-  assert.equal(entry.status, "published", `${id} is still planned`);
-  return [id, data(entry.file)];
-}));
+const parts = Object.fromEntries(Object.entries(manifest.parts)
+  .filter(([, entry]) => entry.status === "published")
+  .map(([id, entry]) => [id, data(entry.file)]));
 const catalog = {
   manifest,
   backgrounds: data("backgrounds.js").backgrounds,
@@ -23,13 +22,17 @@ function visit(id, path = [], seen = new Set()) {
   assert.ok(!seen.has(id), `Cycle: ${id}`);
   const last = parts[id].steps.at(-1);
   if (last.type === "end") routes.push({ path, ending: id });
-  else last.options.forEach((option, index) => visit(option.next,
-    [...path, index], new Set([...seen, id])));
+  else last.options.forEach((option, index) => {
+    const nextPath = [...path, index];
+    if (manifest.parts[option.next].status === "planned") routes.push({ path: nextPath, planned: option.next });
+    else visit(option.next, nextPath, new Set([...seen, id]));
+  });
 }
 visit(manifest.startPart);
-const endings = new Set(routes.map(route => route.ending));
-assert.equal(endings.size, 2);
-assert.deepEqual(manifest.characters, ["morte", "elise", "luca"]);
+const endings = new Set(routes.flatMap(route => route.ending ? [route.ending] : []));
+assert.ok(routes.length >= 2);
+for (const id of ["morte", "elise", "luca"]) assert.ok(manifest.characters.includes(id));
+const maxActions = Object.values(parts).reduce((count, part) => count + part.steps.length, 1);
 for (const part of Object.values(parts)) {
   scenario.validatePart(part, part.id, catalog);
   const visible = new Map();
@@ -45,7 +48,7 @@ for (const part of Object.values(parts)) {
   }
 }
 const sample = structuredClone(parts.part_002);
-sample.steps.at(-1).text = "";
+sample.steps.splice(-1, 1, { id: "test_ending", type: "end", text: "" });
 assert.throws(() => scenario.validatePart(sample, sample.id, catalog), /結末/);
 sample.steps.at(-1).text = "END";
 sample.steps.push({ id: "after_end", type: "dialogue", speaker: null, text: "invalid" });
@@ -157,7 +160,7 @@ async function boot({ storage, href = "http://localhost/", manualTyping = false,
     partId: el("part-id").textContent, partIdHidden: el("part-id").hidden,
     chapter: el("chapter").textContent, line: el("line").textContent,
     speaker: el("speaker").textContent, choices: !el("choices").hidden,
-    notice: !el("notice").hidden, ending: el("notice-text").textContent,
+    notice: !el("notice").hidden, ending: el("notice").hidden ? "" : el("notice-text").textContent,
     rendered: [...rendered], background
   });
   async function click(id) {
@@ -250,7 +253,7 @@ for (const route of routes) {
   const game = await boot();
   await game.click("start");
   let decision = 0;
-  for (let count = 0; count < 160; count++) {
+  for (let count = 0; count < maxActions; count++) {
     assert.equal(game.el("part-id").textContent, game.saved().partId);
     assert.equal(game.el("part-id").hidden, false);
     if (!game.el("notice").hidden) break;
@@ -262,6 +265,13 @@ for (const route of routes) {
       checkpoints++;
       const beforeTransition = game.visibilityChanges.length;
       await game.key(String(route.path[decision++] + 1));
+      if (route.planned && decision === route.path.length) {
+        assert.equal(game.el("notice-text").textContent, "この先は制作中です。");
+        assert.equal(game.el("notice-close").textContent, "選択肢へ戻る");
+        await game.click("notice-close");
+        assert.deepEqual(game.snapshot(), restored.snapshot());
+        break;
+      }
       assert.deepEqual(game.visibilityChanges.slice(beforeTransition).filter(change =>
         ["message", "chapter", "part-id"].includes(change.id) && change.hidden), [],
       "Part transitions must keep the dialogue and headings visible, including during loading");
@@ -284,6 +294,7 @@ for (const route of routes) {
     }
   }
   assert.equal(decision, route.path.length);
+  if (route.planned) continue;
   assert.equal(game.el("notice-text").textContent, parts[route.ending].steps.at(-1).text);
   assert.equal(game.el("notice-close").textContent, "タイトルへ");
   const restored = await boot({ storage: game.storage });
@@ -302,19 +313,28 @@ await localFile.click("start");
 assert.equal(localFile.storage.size, 0);
 assert.equal(restoredDialogues.size, Object.values(parts).reduce((n, part) =>
   n + part.steps.filter(step => step.type === "dialogue").length, 0));
-console.log(`進行・結末・再開 OK: ${routes.length} 経路、${endings.size} 結末、全${restoredDialogues.size}会話、${checkpoints} 保存地点。`);
+console.log(`進行・再開 OK: ${routes.length} 経路（${endings.size} 結末）、全${restoredDialogues.size}会話、${checkpoints} 保存地点。`);
 
 // A failed title/part image must never block dialogue, saving, endings or restart.
 const failedImagesGame = await boot({ failedImages: true });
 await failedImagesGame.click("start");
 assert.equal(failedImagesGame.el("line").textContent, firstDialogue.text);
 assert.ok(failedImagesGame.saved());
-for (let count = 0; count < 160 && failedImagesGame.el("notice").hidden; count++) {
+for (let count = 0; count < maxActions && failedImagesGame.el("notice").hidden; count++) {
   await failedImagesGame.key(failedImagesGame.el("choices").hidden ? "Enter" : "1");
 }
 assert.equal(failedImagesGame.el("notice").hidden, false);
-assert.equal(failedImagesGame.el("notice-close").textContent, "タイトルへ");
-await failedImagesGame.click("notice-close");
-await failedImagesGame.click("continue");
-assert.equal(failedImagesGame.el("notice").hidden, false);
-console.log("画像失敗時の進行 OK: タイトル開始、会話、選択肢、保存、結末、再開。");
+if (routes[0].planned) {
+  assert.equal(failedImagesGame.el("notice-close").textContent, "選択肢へ戻る");
+  await failedImagesGame.click("notice-close");
+  assert.equal(failedImagesGame.el("choices").hidden, false);
+  const resumed = await boot({ storage: failedImagesGame.storage, failedImages: true });
+  await resumed.click("continue");
+  assert.deepEqual(resumed.snapshot(), failedImagesGame.snapshot());
+} else {
+  assert.equal(failedImagesGame.el("notice-close").textContent, "タイトルへ");
+  await failedImagesGame.click("notice-close");
+  await failedImagesGame.click("continue");
+  assert.equal(failedImagesGame.el("notice").hidden, false);
+}
+console.log("画像失敗時の進行 OK: タイトル開始、会話、選択肢、保存と再開。");
