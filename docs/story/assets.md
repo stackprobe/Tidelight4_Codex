@@ -26,6 +26,7 @@
 | 街道 | `ash-road.jpg` | 800×1422px |
 | 城門と街並み・タイトル背景 | `veyre-gate.jpg` | 800×1422px |
 | 回廊 | `veyre-cloister.jpg` | 800×1422px |
+| 夜明けのガラス工房（`part_005`） | `veyre-glass-workshop.jpg` | 800×1422px |
 | モルテ | `morte-traveler.png` | 高さ1024px、透過 |
 | エリーズ | `elise.png` | 高さ1024px、透過 |
 | ルカ | `luca.png` | 高さ1024px、透過 |

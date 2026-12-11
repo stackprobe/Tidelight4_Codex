@@ -15,6 +15,11 @@ StoryWalkScenario.register({
       "file": "images/veyre-cloister.jpg",
       "description": "蔦とランタンのある、屋根の落ちた石造りの回廊",
       "fit": "cover"
+    },
+    "veyre_glass_workshop": {
+      "file": "images/veyre-glass-workshop.jpg",
+      "description": "夜明けのガラス工房。青い窓枠から雨水の跡が延び、炉の脇には棚、壁際には仕事台がある",
+      "fit": "cover"
     }
   }
 });
