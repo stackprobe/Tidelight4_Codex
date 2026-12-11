@@ -3,7 +3,7 @@ import { readFileSync, existsSync } from "node:fs";
 import vm from "node:vm";
 import scenario from "../DocRoot/js/scenario.js";
 
-// Exercise the real loader, game controller and Cookie save code with a minimal
+// Exercise the real loader, game controller and localStorage save code with a minimal
 // DOM and scene adapter. This verifies progression, not browser layout/rendering.
 const root = new URL("../DocRoot/", import.meta.url);
 const source = path => readFileSync(new URL(path, root), "utf8");
@@ -55,10 +55,9 @@ sample.steps.at(-1).text = "END";
 sample.steps.push({ id: "after_end", type: "dialogue", speaker: null, text: "invalid" });
 assert.throws(() => scenario.validatePart(sample, sample.id, catalog), /末尾/);
 
-async function boot(cookie = "", protocol = "http:", manualTyping = false, failedImages = false) {
+async function boot(storage = new Map(), protocol = "http:", manualTyping = false, failedImages = false) {
   const elements = new Map();
   let context;
-  let cookieValue = cookie;
   const rendered = new Map();
   let background;
   const errors = [];
@@ -90,9 +89,7 @@ async function boot(cookie = "", protocol = "http:", manualTyping = false, faile
         vm.runInContext(readFileSync(new URL(script.src), "utf8"), context);
         script.onload();
       });
-    } },
-    get cookie() { return cookieValue; },
-    set cookie(value) { cookieValue = value.split(";")[0]; }
+    } }
   };
   function element(id) {
     const value = {
@@ -133,7 +130,11 @@ async function boot(cookie = "", protocol = "http:", manualTyping = false, faile
     async decode() { if (failedImages) throw new Error("network"); assert.ok(existsSync(new URL(this.src)), `Missing image ${this.src}`); }
   }
   context = vm.createContext({
-    document: doc, URL, Image, TextEncoder,
+    document: doc, URL, Image,
+    localStorage: {
+      getItem(key) { return storage.get(key) ?? null; },
+      setItem(key, value) { storage.set(key, value); }
+    },
     setTimeout(callback, delay) {
       timers.set(++timerId, { callback, at: now + delay });
       return timerId;
@@ -174,13 +175,13 @@ async function boot(cookie = "", protocol = "http:", manualTyping = false, faile
     el("game").listeners.click({ target: el(targetId) });
     await flush();
   }
-  return { el, click, key, tap, tick, snapshot, visibilityChanges, cookie: () => cookieValue,
+  return { el, click, key, tap, tick, snapshot, visibilityChanges, storage,
     saved: () => vm.runInContext("StoryWalkSave.readSave()", context),
     pendingTimers: () => timers.size };
 }
 
 // Deterministic clock: gradual display, input-to-complete, cancellation and resume.
-const typing = await boot("", "http:", true);
+const typing = await boot(undefined, "http:", true);
 await typing.click("start");
 const firstDialogue = parts.part_001.steps.find(step => step.type === "dialogue");
 const graphemes = Array.from(new Intl.Segmenter("ja", { granularity: "grapheme" })
@@ -190,10 +191,11 @@ typing.tick(34);
 assert.equal(typing.el("line").textContent, graphemes[0]);
 typing.tick(1);
 assert.equal(typing.el("line").textContent, graphemes.slice(0, 2).join(""));
-const firstCookie = typing.cookie();
+assert.deepEqual([...typing.storage.keys()], ["tidelight2"]);
+const firstSave = typing.storage.get("tidelight2");
 await typing.tap();
 assert.equal(typing.el("line").textContent, firstDialogue.text);
-assert.equal(typing.cookie(), firstCookie, "Completing text must not advance the story");
+assert.equal(typing.storage.get("tidelight2"), firstSave, "Completing text must not advance the story");
 assert.equal(typing.pendingTimers(), 0);
 typing.tick(100000);
 assert.equal(typing.el("line").textContent, firstDialogue.text, "Completed text must stay visible");
@@ -232,7 +234,7 @@ for (const route of routes) {
     if (!game.el("notice").hidden) break;
     if (!game.el("choices").hidden) {
       // Check restoration of the two choices, text, portraits and background.
-      const restored = await boot(game.cookie());
+      const restored = await boot(new Map(game.storage));
       await restored.click("continue");
       assert.deepEqual(restored.snapshot(), game.snapshot());
       checkpoints++;
@@ -250,7 +252,7 @@ for (const route of routes) {
       assert.equal(game.el("speaker").textContent, step.speaker === null ? "" : catalog.characters[step.speaker].name);
       const key = `${saved.partId}/${saved.stepId}`;
       if (!restoredDialogues.has(key)) {
-        const restored = await boot(game.cookie());
+        const restored = await boot(new Map(game.storage));
         await restored.click("continue");
         assert.deepEqual(restored.snapshot(), game.snapshot());
         restoredDialogues.add(key);
@@ -262,7 +264,7 @@ for (const route of routes) {
   assert.equal(decision, route.path.length);
   assert.equal(game.el("notice-text").textContent, parts[route.ending].steps.at(-1).text);
   assert.equal(game.el("notice-close").textContent, "タイトルへ");
-  const restored = await boot(game.cookie());
+  const restored = await boot(new Map(game.storage));
   await restored.click("continue");
   assert.deepEqual(restored.snapshot(), game.snapshot());
   checkpoints++;
@@ -273,15 +275,19 @@ for (const route of routes) {
   await game.click("start");
   assert.equal(game.el("chapter").textContent, parts.part_001.title);
 }
-const localFile = await boot("", "file:");
+const localFile = await boot(undefined, "file:");
 await localFile.click("start");
-assert.equal(localFile.cookie(), "");
+assert.equal(localFile.storage.size, 0);
+const corruptSave = await boot(new Map([["tidelight2", "{"]]), "https:");
+assert.equal(corruptSave.el("continue").disabled, true);
+await corruptSave.click("start");
+assert.equal(corruptSave.saved().stepId, firstDialogue.id);
 assert.equal(restoredDialogues.size, Object.values(parts).reduce((n, part) =>
   n + part.steps.filter(step => step.type === "dialogue").length, 0));
 console.log(`進行・結末・再開 OK: ${routes.length} 経路、6 結末、全${restoredDialogues.size}会話、${checkpoints} 保存地点。追加分岐の合流なし。`);
 
 // A failed title/part image must never block dialogue, saving, endings or restart.
-const failedImagesGame = await boot("", "http:", false, true);
+const failedImagesGame = await boot(undefined, "http:", false, true);
 await failedImagesGame.click("start");
 assert.equal(failedImagesGame.el("line").textContent, firstDialogue.text);
 assert.ok(failedImagesGame.saved());

@@ -59,7 +59,7 @@
     resume.disabled = !saved || start.disabled;
     status.textContent = extra || (saved === false ? "セーブデータを読み込めません。はじめから遊べます。"
       : !canSave ? "ファイルからプレイ中。進行状況は保存されません。"
-      : saveFailed ? "Cookie に進行状況を保存できませんでした。" : "");
+      : saveFailed ? "進行状況を保存できませんでした。" : "");
   }
 
   function showNotice(text, label, action, canReturnToTitle = false) {
