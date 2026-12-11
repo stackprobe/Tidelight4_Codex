@@ -98,8 +98,23 @@ StoryWalkScenario.register({
     },
     {
       "id": "release_ending",
-      "type": "end",
+      "type": "dialogue",
+      "speaker": null,
       "text": "結末・門の先へ\n契約の印が消えたエリーズは、ルカと並んで城門をくぐる。モルテは見送りのあと、夕べから探していたスープにようやくありつく。"
+    },
+    {
+      "id": "choose_after_the_gate",
+      "type": "choice",
+      "options": [
+        {
+          "text": "街道で二人に追いつき、次の宿場まで同行する",
+          "next": "part_006"
+        },
+        {
+          "text": "鐘楼へ戻り、完済後も契約が残った経緯を調べる",
+          "next": "part_007"
+        }
+      ]
     }
   ]
 });

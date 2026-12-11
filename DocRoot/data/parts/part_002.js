@@ -98,8 +98,23 @@ StoryWalkScenario.register({
     },
     {
       "id": "objection_ending",
-      "type": "end",
+      "type": "dialogue",
+      "speaker": null,
       "text": "結末・審理までの朝\n契約は保留になった。エリーズとルカは、温かい朝食をとってから一緒に審理へ行く。モルテの分の椅子も、二人は空けておいた。"
+    },
+    {
+      "id": "choose_hearing_preparation",
+      "type": "choice",
+      "options": [
+        {
+          "text": "審理に付き添い、原本で見た空欄を伝える",
+          "next": "part_004"
+        },
+        {
+          "text": "審理までに工房へ行き、完済の受取証を探す",
+          "next": "part_005"
+        }
+      ]
     }
   ]
 });
