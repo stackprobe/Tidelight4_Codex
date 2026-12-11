@@ -1,12 +1,13 @@
 StoryWalkScenario.register({
   "schemaVersion": 1,
-  "id": "luca",
-  "name": "ルカ",
+  "id": "mio",
+  "name": "ミオ",
   "visual": {
     "anchor": "bottom-center",
     "defaultScale": 1,
     "expressions": {
-      "normal": "images/luca.png"
+      "normal": "images/mio-normal.png",
+      "smile": "images/mio-smile.png"
     }
   }
 });

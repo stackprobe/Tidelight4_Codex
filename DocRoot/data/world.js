@@ -1,6 +1,6 @@
 StoryWalkScenario.register({
   "schemaVersion": 1,
-  "title": "モルテ・メメント",
-  "subtitle": "死神を辞めた旅人は、二人の明日のために街を走る。",
-  "titleBackground": "veyre_gate"
+  "title": "潮待ちの灯",
+  "subtitle": "帰る船を、灯と潮図と結び糸で迎える和風幻想譚。",
+  "titleBackground": "town_morning"
 });

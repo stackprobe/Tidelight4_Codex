@@ -1,117 +1,89 @@
 StoryWalkScenario.register({
   "schemaVersion": 1,
   "id": "part_002",
-  "title": "空白の署名欄",
+  "title": "岬の帰り灯",
   "steps": [
     {
-      "id": "veyre_gate",
+      "id": "bg_cape",
       "type": "background",
-      "background": "veyre_gate"
+      "background": "lighthouse_dusk"
     },
     {
-      "id": "show_morte",
+      "id": "line_001",
+      "type": "dialogue",
+      "speaker": null,
+      "text": "岬へ上る道の落ち枝を払い、灯室の窓を拭くうちに、入江は夕色になった。石垣の灯楼に風が鳴る。"
+    },
+    {
+      "id": "line_001_extra_1",
+      "type": "dialogue",
+      "speaker": null,
+      "text": "握り飯の空の包みが籠に残る。働いた手には、油と松葉の匂いがした。"
+    },
+    {
+      "id": "line_001_extra_2",
+      "type": "dialogue",
+      "speaker": null,
+      "text": "沖に帆が見えた。同じ場所を巡っているようで、岸との距離がつかめない。"
+    },
+    {
+      "id": "mio_arrives",
       "type": "character.show",
-      "character": "morte",
-      "position": "center",
-      "expression": "normal"
+      "character": "mio",
+      "expression": "smile",
+      "position": "left"
     },
     {
-      "id": "bell_tower",
+      "id": "line_002",
+      "type": "dialogue",
+      "speaker": "mio",
+      "text": "あの船、見える？　潮霧が戻り始めたね。帰り灯が巡れば、港の方角だけは見失わずに済む。"
+    },
+    {
+      "id": "line_002_extra_1",
+      "type": "dialogue",
+      "speaker": "mio",
+      "text": "でも浅瀬までは消せない。道を照らすのが私の仕事で、船を運ぶのは船の人の仕事。"
+    },
+    {
+      "id": "line_002_extra_2",
       "type": "dialogue",
       "speaker": null,
-      "text": "モルテは鐘楼へ駆け戻った。階段を上りきってから、夜間の異議箱が一階にあると知った。ついでに靴底の泥を三階分、きれいに配ってしまった。"
+      "text": "灯種箱を抱えるミオは、朝より静かだった。鍵を渡そうとすると、手ごと包むように受け取った。"
     },
     {
-      "id": "read_the_original",
-      "type": "dialogue",
-      "speaker": null,
-      "text": "一階の閲覧室には、翌朝発効する契約の原本が綴じてあった。エリーズの署名欄は空白だった。借金の届出印だけで婚姻契約が預けられている。"
-    },
-    {
-      "id": "find_the_rule",
-      "type": "dialogue",
-      "speaker": "morte",
-      "text": "『本人の署名を欠くときは、異議をもって審理まで保留する』。なら、本人に書いてもらえば間に合う。"
-    },
-    {
-      "id": "hide_morte",
+      "id": "mio_leaves",
       "type": "character.hide",
-      "character": "morte"
+      "character": "mio"
     },
     {
-      "id": "veyre_cloister",
-      "type": "background",
-      "background": "veyre_cloister"
-    },
-    {
-      "id": "show_elise",
-      "type": "character.show",
-      "character": "elise",
-      "position": "left",
-      "expression": "normal"
-    },
-    {
-      "id": "show_luca",
-      "type": "character.show",
-      "character": "luca",
-      "position": "right",
-      "expression": "normal"
-    },
-    {
-      "id": "return_with_form",
+      "id": "line_003",
       "type": "dialogue",
       "speaker": null,
-      "text": "回廊へ戻ると、二人はまだランタンのそばにいた。モルテが持ち帰った異議申立書を、エリーズは膝に広げた。"
+      "text": "ミオは灯楼の扉を開けた。上階で歯車がかみ合い、昔の記憶と同じ低い音がする。"
     },
     {
-      "id": "sign_objection",
-      "type": "dialogue",
-      "speaker": "elise",
-      "text": "これが私の名前を書く最初の欄なんですね。自分で書きます。"
-    },
-    {
-      "id": "wait_with_lantern",
-      "type": "dialogue",
-      "speaker": "luca",
-      "text": "僕は灯りを持つよ。急がなくていい。手が震えるなら、膝の代わりに僕の帳面の上で。"
-    },
-    {
-      "id": "hide_elise",
-      "type": "character.hide",
-      "character": "elise"
-    },
-    {
-      "id": "hide_luca",
-      "type": "character.hide",
-      "character": "luca"
-    },
-    {
-      "id": "return_to_bell_tower",
-      "type": "background",
-      "background": "veyre_gate"
-    },
-    {
-      "id": "file_objection",
+      "id": "line_003_extra_1",
       "type": "dialogue",
       "speaker": null,
-      "text": "モルテはもう一度、街を横切った。夜明けの鐘が鳴る前に書面を異議箱へ入れると、投函口の小窓に青く『審理まで保留』の文字が浮かんだ。控えを持って二人のもとへ戻る頃には、パン屋の窯に火が入っていた。"
+      "text": "階段の脇には補助灯。港へ下る道には名札を結んだ小さな提灯が続いていた。"
     },
     {
-      "id": "objection_ending",
+      "id": "line_003_extra_2",
       "type": "dialogue",
       "speaker": null,
-      "text": "結末・審理までの朝\n契約は保留になった。エリーズとルカは、温かい朝食をとってから一緒に審理へ行く。モルテの分の椅子も、二人は空けておいた。"
+      "text": "上で灯を支えることも、下で帰りを迎えることもできる。沖の帆が、ゆっくり向きを変えた。"
     },
     {
-      "id": "choose_hearing_preparation",
+      "id": "end_choice",
       "type": "choice",
       "options": [
         {
-          "text": "審理に付き添い、原本で見た空欄を伝える",
+          "text": "ミオを追って灯台に上る",
           "next": "part_004"
         },
         {
-          "text": "審理までに工房へ行き、完済の受取証を探す",
+          "text": "港へ戻って船を迎える",
           "next": "part_005"
         }
       ]

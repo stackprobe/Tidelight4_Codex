@@ -1,24 +1,14 @@
 StoryWalkScenario.register({
   "schemaVersion": 1,
   "backgrounds": {
-    "ash_road": {
-      "file": "images/ash-road.jpg",
-      "description": "夕暮れの湿原を抜け、城壁都市へ続く街道",
+    "town_morning": {
+      "file": "images/town-morning.jpg",
+      "description": "朝霧の和風港町、潮の祠と干潮の石段",
       "fit": "cover"
     },
-    "veyre_gate": {
-      "file": "images/veyre-gate.jpg",
-      "description": "ヴェイルの尖頭アーチの城門と鐘楼",
-      "fit": "cover"
-    },
-    "veyre_cloister": {
-      "file": "images/veyre-cloister.jpg",
-      "description": "蔦とランタンのある、屋根の落ちた石造りの回廊",
-      "fit": "cover"
-    },
-    "veyre_glass_workshop": {
-      "file": "images/veyre-glass-workshop.jpg",
-      "description": "夜明けのガラス工房。青い窓枠から雨水の跡が延び、炉の脇には棚、壁際には仕事台がある",
+    "lighthouse_dusk": {
+      "file": "images/lighthouse-dusk.jpg",
+      "description": "夕暮れの入江、帰る帆船と岬の木造灯楼",
       "fit": "cover"
     }
   }

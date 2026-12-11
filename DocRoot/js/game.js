@@ -23,6 +23,7 @@
   const buttons = [...choices.querySelectorAll("button")];
   const notice = $("notice");
   const closeNotice = $("notice-close");
+  const noticeTitle = $("notice-title");
 
   let scenario;
   let part;
@@ -45,7 +46,7 @@
     chapter.hidden = partId.hidden = home.hidden = message.hidden = choices.hidden = true;
   }
 
-  function showTitle() {
+  function showTitle(extra = "") {
     state = "title";
     if (scenario) setImageScope([scenario.backgrounds[scenario.world.titleBackground].file]);
     hideStory();
@@ -56,16 +57,17 @@
     const saved = readSave();
     start.disabled = !scenario || !titleImage;
     resume.disabled = !saved || start.disabled;
-    status.textContent = saved === false ? "セーブデータを読み込めません。はじめから遊べます。"
+    status.textContent = extra || (saved === false ? "セーブデータを読み込めません。はじめから遊べます。"
       : !canSave ? "ファイルからプレイ中。進行状況は保存されません。"
-      : saveFailed ? "進行状況をブラウザーに保存できませんでした。" : "";
+      : saveFailed ? "Cookie に進行状況を保存できませんでした。" : "");
   }
 
-  function showNotice(text, label, action) {
+  function showNotice(text, label, action, canReturnToTitle = false) {
     stopTyping();
     state = "notice";
     $("notice-text").textContent = text;
     closeNotice.textContent = label;
+    noticeTitle.hidden = !canReturnToTitle;
     noticeAction = action;
     for (const element of [title, chapter, home, message, choices]) element.inert = true;
     notice.hidden = false;
@@ -206,7 +208,9 @@
     const savedIndex = stepId === undefined ? -1 : part.steps.findIndex(step =>
       step.id === stepId && ["dialogue", "choice", "end"].includes(step.type));
     if (stepId !== undefined && savedIndex === -1) {
-      return startStory();
+      showNotice("保存した場面は、シナリオの更新により見つかりません。", "このパートの先頭から",
+        () => enter(id).catch(fail), true);
+      return;
     }
     const files = new Set(part.steps.map(step => stepImage(step, scenario)).filter(Boolean));
     // Preserve the title and current part; release images exclusive to the old part.
@@ -262,20 +266,17 @@
     await enter(next);
   }
 
-  function startStory() {
-    history = [];
-    return enter(scenario.manifest.startPart);
-  }
-
   start.addEventListener("click", () => {
-    if (state === "title") startStory().catch(fail);
+    if (state !== "title") return;
+    history = [];
+    enter(scenario.manifest.startPart).catch(fail);
   });
   resume.addEventListener("click", () => {
     if (state !== "title") return;
     const saved = readSave();
     if (!saved || !Object.hasOwn(scenario.manifest.parts, saved.partId)
         || scenario.manifest.parts[saved.partId].status !== "published") {
-      startStory().catch(fail);
+      showTitle("保存したパートを開けません。はじめから遊べます。");
       return;
     }
     history = saved.history;
@@ -288,6 +289,10 @@
     }
   });
   closeNotice.addEventListener("click", () => closeDialog(noticeAction));
+  noticeTitle.addEventListener("click", () => closeDialog(() => {
+    showTitle();
+    start.focus();
+  }));
   buttons.forEach((button, i) => button.addEventListener("click", () => choose(i).catch(fail)));
   game.addEventListener("click", event => {
     if (event.target.closest("a, #home, #choices, #notice, #title")) return;

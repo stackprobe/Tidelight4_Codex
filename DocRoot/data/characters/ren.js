@@ -1,12 +1,12 @@
 StoryWalkScenario.register({
   "schemaVersion": 1,
-  "id": "morte",
-  "name": "モルテ・メメント",
+  "id": "ren",
+  "name": "レン",
   "visual": {
     "anchor": "bottom-center",
     "defaultScale": 1,
     "expressions": {
-      "normal": "images/morte-traveler.png"
+      "normal": "images/ren-normal.png"
     }
   }
 });

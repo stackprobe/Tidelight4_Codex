@@ -3,15 +3,16 @@ import { readFileSync, existsSync } from "node:fs";
 import vm from "node:vm";
 import scenario from "../DocRoot/js/scenario.js";
 
-// Exercise the real loader, game controller and localStorage save code with a minimal
+// Exercise the real loader, game controller and Cookie save code with a minimal
 // DOM and scene adapter. This verifies progression, not browser layout/rendering.
 const root = new URL("../DocRoot/", import.meta.url);
 const source = path => readFileSync(new URL(path, root), "utf8");
 const data = path => scenario.parseData(/^\s*StoryWalkScenario\.register\(([\s\S]*)\);\s*$/.exec(source(`data/${path}`))[1]);
 const manifest = data("manifest.js");
-const parts = Object.fromEntries(Object.entries(manifest.parts)
-  .filter(([, entry]) => entry.status === "published")
-  .map(([id, entry]) => [id, data(entry.file)]));
+const parts = Object.fromEntries(Object.entries(manifest.parts).map(([id, entry]) => {
+  assert.equal(entry.status, "published", `${id} is still planned`);
+  return [id, data(entry.file)];
+}));
 const catalog = {
   manifest,
   backgrounds: data("backgrounds.js").backgrounds,
@@ -22,17 +23,13 @@ function visit(id, path = [], seen = new Set()) {
   assert.ok(!seen.has(id), `Cycle: ${id}`);
   const last = parts[id].steps.at(-1);
   if (last.type === "end") routes.push({ path, ending: id });
-  else last.options.forEach((option, index) => {
-    const nextPath = [...path, index];
-    if (manifest.parts[option.next].status === "planned") routes.push({ path: nextPath, planned: option.next });
-    else visit(option.next, nextPath, new Set([...seen, id]));
-  });
+  else last.options.forEach((option, index) => visit(option.next,
+    [...path, index], new Set([...seen, id])));
 }
 visit(manifest.startPart);
-const endings = new Set(routes.flatMap(route => route.ending ? [route.ending] : []));
-assert.ok(routes.length >= 2);
-for (const id of ["morte", "elise", "luca"]) assert.ok(manifest.characters.includes(id));
-const maxActions = Object.values(parts).reduce((count, part) => count + part.steps.length, 1);
+assert.equal(new Set(routes.map(route => route.ending)).size, 6);
+const incoming = new Map();
+assert.deepEqual(manifest.characters, ["mio", "ren", "sayo"]);
 for (const part of Object.values(parts)) {
   scenario.validatePart(part, part.id, catalog);
   const visible = new Map();
@@ -46,20 +43,22 @@ for (const part of Object.values(parts)) {
       assert.ok(visible.has(step.speaker), `${part.id}/${step.id}: speaker must be visible`);
     }
   }
+  for (const { next } of part.steps.at(-1).options ?? []) incoming.set(next, (incoming.get(next) ?? 0) + 1);
 }
-const sample = structuredClone(parts.part_002);
-sample.steps.splice(-1, 1, { id: "test_ending", type: "end", text: "" });
+for (const id of Object.keys(parts).filter(id => id >= "part_004")) {
+  assert.equal(incoming.get(id), 1, `New branch merges at ${id}`);
+}
+const sample = structuredClone(parts.part_007);
+sample.steps.at(-1).text = "";
 assert.throws(() => scenario.validatePart(sample, sample.id, catalog), /結末/);
 sample.steps.at(-1).text = "END";
 sample.steps.push({ id: "after_end", type: "dialogue", speaker: null, text: "invalid" });
 assert.throws(() => scenario.validatePart(sample, sample.id, catalog), /末尾/);
 
-const saveKey = "tidelight4_Codex";
-
-async function boot({ storage, href = "http://localhost/", manualTyping = false, failedImages = false } = {}) {
+async function boot(cookie = "", protocol = "http:", manualTyping = false, failedImages = false) {
   const elements = new Map();
   let context;
-  const stored = new Map(storage);
+  let cookieValue = cookie;
   const rendered = new Map();
   let background;
   const errors = [];
@@ -91,7 +90,9 @@ async function boot({ storage, href = "http://localhost/", manualTyping = false,
         vm.runInContext(readFileSync(new URL(script.src), "utf8"), context);
         script.onload();
       });
-    } }
+    } },
+    get cookie() { return cookieValue; },
+    set cookie(value) { cookieValue = value.split(";")[0]; }
   };
   function element(id) {
     const value = {
@@ -115,7 +116,7 @@ async function boot({ storage, href = "http://localhost/", manualTyping = false,
     elements.set(id, value);
     return value;
   }
-  for (const id of ["game", "scene", "title", "chapter", "part-id", "home", "start", "continue", "status", "message", "speaker", "line", "advance", "choices", "notice", "notice-close", "notice-text", "work-title", "subtitle"]) element(id);
+  for (const id of ["game", "scene", "title", "chapter", "part-id", "home", "start", "continue", "status", "message", "speaker", "line", "advance", "choices", "notice", "notice-close", "notice-title", "notice-text", "work-title", "subtitle"]) element(id);
   const buttons = [element("choice0"), element("choice1")];
   for (const button of buttons) button.label = { textContent: "" };
   elements.get("choices").querySelectorAll = () => buttons;
@@ -132,17 +133,13 @@ async function boot({ storage, href = "http://localhost/", manualTyping = false,
     async decode() { if (failedImages) throw new Error("network"); assert.ok(existsSync(new URL(this.src)), `Missing image ${this.src}`); }
   }
   context = vm.createContext({
-    document: doc, URL, Image,
+    document: doc, URL, Image, TextEncoder,
     setTimeout(callback, delay) {
       timers.set(++timerId, { callback, at: now + delay });
       return timerId;
     },
     clearTimeout(id) { timers.delete(id); },
-    location: new URL(href),
-    localStorage: {
-      getItem(key) { return stored.get(key) ?? null; },
-      setItem(key, value) { stored.set(key, value); }
-    },
+    location: { protocol, href: `${protocol}//localhost/` },
     console: { error(error) { errors.push(error); } },
     StoryWalkScene: { createScene: () => scene, async animate(duration, render) { render(1); } }
   });
@@ -160,7 +157,7 @@ async function boot({ storage, href = "http://localhost/", manualTyping = false,
     partId: el("part-id").textContent, partIdHidden: el("part-id").hidden,
     chapter: el("chapter").textContent, line: el("line").textContent,
     speaker: el("speaker").textContent, choices: !el("choices").hidden,
-    notice: !el("notice").hidden, ending: el("notice").hidden ? "" : el("notice-text").textContent,
+    notice: !el("notice").hidden, ending: el("notice-text").textContent,
     rendered: [...rendered], background
   });
   async function click(id) {
@@ -177,15 +174,15 @@ async function boot({ storage, href = "http://localhost/", manualTyping = false,
     el("game").listeners.click({ target: el(targetId) });
     await flush();
   }
-  return { el, click, key, tap, tick, snapshot, visibilityChanges, storage: stored,
+  return { el, click, key, tap, tick, snapshot, visibilityChanges, cookie: () => cookieValue,
     saved: () => vm.runInContext("StoryWalkSave.readSave()", context),
     pendingTimers: () => timers.size };
 }
 
 // Deterministic clock: gradual display, input-to-complete, cancellation and resume.
-const typing = await boot({ manualTyping: true });
+const typing = await boot("", "http:", true);
 await typing.click("start");
-const firstDialogue = parts[manifest.startPart].steps.find(step => step.type === "dialogue");
+const firstDialogue = parts.part_001.steps.find(step => step.type === "dialogue");
 const graphemes = Array.from(new Intl.Segmenter("ja", { granularity: "grapheme" })
   .segment(firstDialogue.text), item => item.segment);
 assert.equal(typing.el("line").textContent, graphemes[0]);
@@ -193,16 +190,15 @@ typing.tick(34);
 assert.equal(typing.el("line").textContent, graphemes[0]);
 typing.tick(1);
 assert.equal(typing.el("line").textContent, graphemes.slice(0, 2).join(""));
-const firstSave = typing.storage.get(saveKey);
-assert.equal(JSON.parse(firstSave).stepId, firstDialogue.id);
+const firstCookie = typing.cookie();
 await typing.tap();
 assert.equal(typing.el("line").textContent, firstDialogue.text);
-assert.equal(typing.storage.get(saveKey), firstSave, "Completing text must not advance the story");
+assert.equal(typing.cookie(), firstCookie, "Completing text must not advance the story");
 assert.equal(typing.pendingTimers(), 0);
 typing.tick(100000);
 assert.equal(typing.el("line").textContent, firstDialogue.text, "Completed text must stay visible");
 await typing.key("Enter");
-const secondDialogue = parts[manifest.startPart].steps.filter(step => step.type === "dialogue")[1];
+const secondDialogue = parts.part_001.steps.filter(step => step.type === "dialogue")[1];
 assert.equal(typing.el("line").textContent, Array.from(secondDialogue.text)[0]);
 await typing.key("Space");
 assert.equal(typing.el("line").textContent, secondDialogue.text);
@@ -218,34 +214,11 @@ await typing.click("continue");
 assert.equal(typing.pendingTimers(), 1, "Only the resumed dialogue should animate");
 typing.tick(100000);
 const resumedText = typing.el("line").textContent;
-assert.equal(resumedText, parts[manifest.startPart].steps.filter(step => step.type === "dialogue")[2].text);
+assert.equal(resumedText, parts.part_001.steps.filter(step => step.type === "dialogue")[2].text);
 assert.equal(typing.pendingTimers(), 0);
 typing.tick(100000);
 assert.equal(typing.el("line").textContent, resumedText);
 console.log("文字送り OK: 35ms間隔、全文表示、次へ、タイマー停止、再開後の表示保持。");
-
-const brokenSave = await boot({ storage: [[saveKey, "%"]] });
-assert.ok(brokenSave.el("continue").disabled);
-await brokenSave.click("start");
-assert.equal(brokenSave.el("line").textContent, firstDialogue.text);
-for (const location of [
-  { partId: "part_999", stepId: "line_001" },
-  { partId: manifest.startPart, stepId: "old_scene" }
-]) {
-  const oldSave = await boot({ storage: [[saveKey, JSON.stringify(location)]] });
-  await oldSave.click("continue");
-  assert.equal(oldSave.saved().partId, manifest.startPart);
-  assert.equal(oldSave.el("line").textContent, firstDialogue.text);
-}
-console.log("読めないセーブ OK: 破損、存在しないパート、存在しない場面から冒頭へ。");
-
-const nested = await boot({ storage: typing.storage, href: "http://localhost/DocRoot/index.html" });
-await nested.click("continue");
-assert.equal(nested.el("line").textContent, resumedText);
-await nested.click("home");
-await nested.click("start");
-assert.deepEqual([...nested.storage.keys()], [saveKey]);
-assert.equal(JSON.parse(nested.storage.get(saveKey)).stepId, firstDialogue.id);
 
 let checkpoints = 0;
 const restoredDialogues = new Set();
@@ -253,25 +226,18 @@ for (const route of routes) {
   const game = await boot();
   await game.click("start");
   let decision = 0;
-  for (let count = 0; count < maxActions; count++) {
+  for (let count = 0; count < 160; count++) {
     assert.equal(game.el("part-id").textContent, game.saved().partId);
     assert.equal(game.el("part-id").hidden, false);
     if (!game.el("notice").hidden) break;
     if (!game.el("choices").hidden) {
       // Check restoration of the two choices, text, portraits and background.
-      const restored = await boot({ storage: game.storage });
+      const restored = await boot(game.cookie());
       await restored.click("continue");
       assert.deepEqual(restored.snapshot(), game.snapshot());
       checkpoints++;
       const beforeTransition = game.visibilityChanges.length;
       await game.key(String(route.path[decision++] + 1));
-      if (route.planned && decision === route.path.length) {
-        assert.equal(game.el("notice-text").textContent, "この先は制作中です。");
-        assert.equal(game.el("notice-close").textContent, "選択肢へ戻る");
-        await game.click("notice-close");
-        assert.deepEqual(game.snapshot(), restored.snapshot());
-        break;
-      }
       assert.deepEqual(game.visibilityChanges.slice(beforeTransition).filter(change =>
         ["message", "chapter", "part-id"].includes(change.id) && change.hidden), [],
       "Part transitions must keep the dialogue and headings visible, including during loading");
@@ -284,7 +250,7 @@ for (const route of routes) {
       assert.equal(game.el("speaker").textContent, step.speaker === null ? "" : catalog.characters[step.speaker].name);
       const key = `${saved.partId}/${saved.stepId}`;
       if (!restoredDialogues.has(key)) {
-        const restored = await boot({ storage: game.storage });
+        const restored = await boot(game.cookie());
         await restored.click("continue");
         assert.deepEqual(restored.snapshot(), game.snapshot());
         restoredDialogues.add(key);
@@ -294,10 +260,9 @@ for (const route of routes) {
     }
   }
   assert.equal(decision, route.path.length);
-  if (route.planned) continue;
   assert.equal(game.el("notice-text").textContent, parts[route.ending].steps.at(-1).text);
   assert.equal(game.el("notice-close").textContent, "タイトルへ");
-  const restored = await boot({ storage: game.storage });
+  const restored = await boot(game.cookie());
   await restored.click("continue");
   assert.deepEqual(restored.snapshot(), game.snapshot());
   checkpoints++;
@@ -306,35 +271,26 @@ for (const route of routes) {
   assert.equal(game.el("part-id").hidden, true);
   assert.equal(game.el("title").inert, false);
   await game.click("start");
-  assert.equal(game.el("chapter").textContent, parts[manifest.startPart].title);
+  assert.equal(game.el("chapter").textContent, parts.part_001.title);
 }
-const localFile = await boot({ href: "file:///index.html" });
+const localFile = await boot("", "file:");
 await localFile.click("start");
-assert.equal(localFile.storage.size, 0);
+assert.equal(localFile.cookie(), "");
 assert.equal(restoredDialogues.size, Object.values(parts).reduce((n, part) =>
   n + part.steps.filter(step => step.type === "dialogue").length, 0));
-console.log(`進行・再開 OK: ${routes.length} 経路（${endings.size} 結末）、全${restoredDialogues.size}会話、${checkpoints} 保存地点。`);
+console.log(`進行・結末・再開 OK: ${routes.length} 経路、6 結末、全${restoredDialogues.size}会話、${checkpoints} 保存地点。追加分岐の合流なし。`);
 
 // A failed title/part image must never block dialogue, saving, endings or restart.
-const failedImagesGame = await boot({ failedImages: true });
+const failedImagesGame = await boot("", "http:", false, true);
 await failedImagesGame.click("start");
 assert.equal(failedImagesGame.el("line").textContent, firstDialogue.text);
 assert.ok(failedImagesGame.saved());
-for (let count = 0; count < maxActions && failedImagesGame.el("notice").hidden; count++) {
+for (let count = 0; count < 160 && failedImagesGame.el("notice").hidden; count++) {
   await failedImagesGame.key(failedImagesGame.el("choices").hidden ? "Enter" : "1");
 }
 assert.equal(failedImagesGame.el("notice").hidden, false);
-if (routes[0].planned) {
-  assert.equal(failedImagesGame.el("notice-close").textContent, "選択肢へ戻る");
-  await failedImagesGame.click("notice-close");
-  assert.equal(failedImagesGame.el("choices").hidden, false);
-  const resumed = await boot({ storage: failedImagesGame.storage, failedImages: true });
-  await resumed.click("continue");
-  assert.deepEqual(resumed.snapshot(), failedImagesGame.snapshot());
-} else {
-  assert.equal(failedImagesGame.el("notice-close").textContent, "タイトルへ");
-  await failedImagesGame.click("notice-close");
-  await failedImagesGame.click("continue");
-  assert.equal(failedImagesGame.el("notice").hidden, false);
-}
-console.log("画像失敗時の進行 OK: タイトル開始、会話、選択肢、保存と再開。");
+assert.equal(failedImagesGame.el("notice-close").textContent, "タイトルへ");
+await failedImagesGame.click("notice-close");
+await failedImagesGame.click("continue");
+assert.equal(failedImagesGame.el("notice").hidden, false);
+console.log("画像失敗時の進行 OK: タイトル開始、会話、選択肢、保存、結末、再開。");

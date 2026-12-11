@@ -1,118 +1,92 @@
 StoryWalkScenario.register({
   "schemaVersion": 1,
   "id": "part_003",
-  "title": "返し終えた借り",
+  "title": "石段の刻印",
   "steps": [
     {
-      "id": "veyre_gate",
+      "id": "bg_steps",
       "type": "background",
-      "background": "veyre_gate"
+      "background": "town_morning"
     },
     {
-      "id": "show_morte",
+      "id": "line_001",
+      "type": "dialogue",
+      "speaker": null,
+      "text": "乾いた段を下りると、くぼみに星があった。溝の水が淡く光っている。"
+    },
+    {
+      "id": "line_001_extra_1",
+      "type": "dialogue",
+      "speaker": null,
+      "text": "指を伸ばしかけ、苔の滑りやすさに気づいて手帳を出した。星の横には、陸へ向いた短い線がある。"
+    },
+    {
+      "id": "line_001_extra_2",
+      "type": "dialogue",
+      "speaker": null,
+      "text": "波の音が一拍だけ遠のく。背後で草履が止まり、ミオが上段から呼んだ。"
+    },
+    {
+      "id": "mio_returns",
       "type": "character.show",
-      "character": "morte",
-      "position": "center",
-      "expression": "normal"
+      "character": "mio",
+      "expression": "normal",
+      "position": "right"
     },
     {
-      "id": "reach_workshop",
+      "id": "line_002",
       "type": "dialogue",
-      "speaker": null,
-      "text": "エリーズに教わった青い窓を探して、モルテは石畳を二度往復した。細い横丁を抜けた先に、明かりを落としたガラス工房があった。"
+      "speaker": "mio",
+      "text": "それ、潮結び。昔の船着き場の印なんだって。祖父の地図にも、同じ星があるの。"
     },
     {
-      "id": "find_receipt",
-      "type": "dialogue",
-      "speaker": null,
-      "text": "軒下に預けてある鍵で戸を開け、炉の脇の帳面をめくる。最後の頁に挟まれていた受取証には、完済の日付と債権者の封蝋が残っていた。"
-    },
-    {
-      "id": "match_the_seals",
-      "type": "dialogue",
-      "speaker": "morte",
-      "text": "控えの封印番号と同じ。借りが済んでるなら、この借金に結びつけた条項も外せる。"
-    },
-    {
-      "id": "hide_morte",
-      "type": "character.hide",
-      "character": "morte"
-    },
-    {
-      "id": "veyre_cloister",
-      "type": "background",
-      "background": "veyre_cloister"
-    },
-    {
-      "id": "show_elise",
+      "id": "sayo_enters",
       "type": "character.show",
-      "character": "elise",
-      "position": "left",
-      "expression": "normal"
+      "character": "sayo",
+      "expression": "normal",
+      "position": "left"
     },
     {
-      "id": "show_luca",
-      "type": "character.show",
-      "character": "luca",
-      "position": "right",
-      "expression": "normal"
+      "id": "line_002_extra_1",
+      "type": "dialogue",
+      "speaker": "sayo",
+      "text": "光っても近道は開かないよ。溝の貝殻粉が水を含むだけ。足元の縄より先には行かないで。"
     },
     {
-      "id": "check_receipt_together",
+      "id": "line_002_extra_2",
       "type": "dialogue",
       "speaker": null,
-      "text": "モルテは回廊まで戻り、受取証をエリーズの膝に置いた。ルカは書き写しと照らし合わせ、完済の条項を探した。"
+      "text": "サヨは古い札を外し、縄を張った。星には親しげな目を向けている。"
     },
     {
-      "id": "request_release",
+      "id": "line_003",
       "type": "dialogue",
-      "speaker": "elise",
-      "text": "完済の証を登記に届ければ、担保の条項は失効する。……私が届けたいです。ルカ、一緒に来て。"
+      "speaker": "mio",
+      "text": "潮が戻るね。写しておくなら今のうち。私は上で待つから、終わったら声をかけて。"
     },
     {
-      "id": "go_together",
+      "id": "line_003_extra_1",
       "type": "dialogue",
-      "speaker": "luca",
-      "text": "うん。まだ歩幅が合わないかもしれないから、ゆっくり行こう。"
+      "speaker": "sayo",
+      "text": "私は札を祠へ戻してくる。読めないところがあったら、あとで帳面を見よう。"
     },
     {
-      "id": "hide_elise",
-      "type": "character.hide",
-      "character": "elise"
-    },
-    {
-      "id": "hide_luca",
-      "type": "character.hide",
-      "character": "luca"
-    },
-    {
-      "id": "return_to_bell_tower",
-      "type": "background",
-      "background": "veyre_gate"
-    },
-    {
-      "id": "record_release",
+      "id": "line_003_extra_2",
       "type": "dialogue",
-      "speaker": null,
-      "text": "三人で鐘楼の登記窓口へ向かった。エリーズが受取証を照合台に置くと、控えの封印がほどけ、婚姻条項の文字が消えた。ルカは、さっきまで震えていた手で控えをそっと閉じた。"
+      "speaker": "mio",
+      "text": "それとも、一緒に岬へ行く？　向こうの支度も、まだ間に合うよ。"
     },
     {
-      "id": "release_ending",
-      "type": "dialogue",
-      "speaker": null,
-      "text": "結末・門の先へ\n契約の印が消えたエリーズは、ルカと並んで城門をくぐる。モルテは見送りのあと、夕べから探していたスープにようやくありつく。"
-    },
-    {
-      "id": "choose_after_the_gate",
+      "id": "end_choice",
       "type": "choice",
       "options": [
         {
-          "text": "街道で二人に追いつき、次の宿場まで同行する",
+          "text": "石段の印を手帳に写す",
           "next": "part_006"
         },
         {
-          "text": "鐘楼へ戻り、完済後も契約が残った経緯を調べる",
-          "next": "part_007"
+          "text": "ミオと灯台へ行く",
+          "next": "part_002"
         }
       ]
     }

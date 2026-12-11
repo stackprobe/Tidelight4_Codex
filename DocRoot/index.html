@@ -4,8 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#101b21">
-  <title>モルテ・メメント</title>
-  <link rel="icon" href="./icon.png" type="image/png">
+  <title>Story Walk</title>
   <link rel="stylesheet" href="./style.css">
   <script defer src="./js/scenario.js"></script>
   <script defer src="./js/scene.js"></script>
@@ -17,7 +16,9 @@
     <canvas id="scene" width="720" height="1280" aria-hidden="true"></canvas>
     <section id="title" class="title">
       <div class="title-content">
-        <h1 id="work-title">モルテ・メメント</h1>
+        <p class="eyebrow" lang="en">STORY WALK <span>02</span></p>
+        <h1 id="work-title">Story Walk</h1>
+        <p class="version">バージョン2</p>
         <p id="subtitle" class="subtitle"></p>
         <div class="title-actions">
           <button id="start" class="primary" disabled>はじめから</button>
@@ -41,10 +42,11 @@
     </div>
     <section id="notice" class="notice" aria-labelledby="notice-text" role="alertdialog" aria-modal="true" hidden>
       <div>
-        <p class="eyebrow" lang="en">MORTE MEMENTO</p>
+        <p class="eyebrow" lang="en">STORY WALK</p>
         <p id="notice-text"></p>
         <div class="notice-actions">
           <button id="notice-close" class="primary"></button>
+          <button id="notice-title" hidden>タイトルへ</button>
         </div>
       </div>
     </section>

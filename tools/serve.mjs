@@ -45,5 +45,5 @@ createServer(async (request, response) => {
     response.writeHead(404).end();
   }
 }).listen(port, host, () => {
-  console.log(`モルテ・メメント  http://${host}:${port}/`);
+  console.log(`潮待ちの灯  http://${host}:${port}/`);
 });

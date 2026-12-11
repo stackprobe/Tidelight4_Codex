@@ -1,18 +1,53 @@
-﻿# 画像プロンプト
+﻿# 和風ファンタジー版・画像生成指示
 
-内蔵 ImageGen を使用。全素材は細いペン線と手描きの質感、落ち着いた色のゴシック調西洋ファンタジー。文字や透かしのないビジュアルノベル用イラスト。
+制作方法はすべて内蔵 ImageGen。立ち絵は透過指定。通常絵は各1点、表情差分はミオの通常絵を編集する形で生成。以下は使用した最終プロンプト。生成元は Codex の当該チャットの generated_images に残し、ゲームには規格寸法に整えた画像のみ配置する。
 
-## 背景
+## ミオ・通常
 
-- 街道 — 濡れた湿原、もみの林、遠くに見える城壁都市の塔。夕暮れの霧と青灰色、青銅色。人物なし、縦9:16。
-- 城門 — 石畳の参道から見上げる、石灰岩の尖頭アーチの門。木組みの屋根、鐘楼、琥珀色の窓明かり。人物なし、縦9:16。
-- 回廊 — 屋根の落ちた回廊、石畳の中庭と尖頭アーチ、蔦、灯りのともったランタン。日没直後。人物なし、縦9:16。
-- ガラス工房（`veyre-glass-workshop.jpg`） — ビジュアルノベル用の縦9:16の背景。城壁都市ヴェイルの狭い横丁に面した、使い込まれた小さなガラス工房を、戸口寄りから見た一景。石と漆喰の内壁、煤けた火の消えた炉、炉の脇にある低い木棚。そのすぐ上の青く塗った木枠の窓から棚の端へ伝った細い雨水の跡。画面の片側に差し込む夜明けの冷たい光。壁際の仕事台には窓硝子の見本と、裏に桟を打った平らな木の運搬板。桶と帳面の向きや手元の状態は芝居に委ね、特定の瞬間に固定する大写しの受取証や人物の手は描かない。硝子の縁に薄い青緑、木と煤には抑えた灰褐色。参照のヴェイルの背景と同じ細いペン線、手描きの質感、落ち着いた色のゴシック調西洋ファンタジー。中央は全身立ち絵を重ねられる奥行きのある静かな構図とし、窓と仕事台は左右に振る。人物、文字、看板、透かしは入れない。最終納品はJPEG、800×1422 px。
+参照画像なし。保存先 `DocRoot/images/mio-normal.png`。
 
-## 立ち絵
+```text
+Use case: illustration-story. Final transparent PNG full-body visual-novel sprite, one character, Japanese coastal fantasy. MIO, 20 year old female apprentice keeper of the return-fire shrine beacon, gentle determined neutral expression, short dark brown bob, brown eyes. Japanese kosode ivory kimono, muted sea-green short haori, dark indigo hakama skirt, plain tabi and straw sandals, brass beacon key on a cord at waist. Soft watercolor and fine textured pencil linework, restrained anime face, warm muted natural colors, polished storybook rendering. STRICT anatomy: natural SEVEN AND A HALF HEADS tall, modest head size, slender young adult proportions, no chibi, entire body from crown to sandals visible. Standing upright, shoulders relaxed, hands lightly together at waist, almost frontal view. Narrow portrait canvas, character centered, crown at 3% of canvas height, sandal soles at 98%, complete silhouette and hands, nothing cropped. Genuine transparent background, NO painted background, no gradient, no floor, no glow, no cast shadow beyond character, no lettering. This is a redesigned game character for a Japanese fantasy port, not European costume. Output large portrait at least 1024 pixels tall.
+```
 
-頭から靴底まで収めた縦長の全身像。背景透過、地面の影なし。
+## レン・通常
 
-- モルテ — 金髪、跳ねた一房、眠たげな灰紫の目。ドクロの留め具がある黒い毛織りの旅外套と革靴。砂時計のついた儀礼用の大鎌を立てて持つ。気だるい表情。
-- エリーズ — 赤銅色の三つ編み、深い青緑色の毛織りの服、象牙色の襟、使い込んだ職人の腰帯、丈夫な靴。封をした手紙を持つ。疲れの見える凛とした表情。
-- ルカ — 濃茶の短い巻き毛、褐色の肌。麻のシャツに黄土色の胴着、オリーブ色のズボンと茶の革靴。手製の帳面を胸に抱く。おだやかで心配そうな表情。
+新ミオを画風・体格の参照に使用。保存先 `DocRoot/images/ren-normal.png`。
+
+```text
+Use case illustration-story. Generate one NEW full-body transparent visual novel sprite of REN, a young adult male tide-chart surveyor in a Japanese coastal fantasy. Supplied Mio sprite is STYLE, SCALE AND PROPORTIONS REFERENCE: match exactly watercolor pencil rendering, adult head-to-body ratio about 7 to 7.5 heads, same head size at same image height, crown and feet alignment. Do not copy female face or outfit. Ren, 22, slim young man with short slightly tousled ash brown hair, gentle observant gray brown eyes, calm neutral expression. Cream Japanese kosode, sleeveless indigo haori, practical brown hakama trousers, tied tabi and straw sandals. Closed washi chart folio under left arm, small brass compass tied to obi, free hand relaxed. Entire body head to sandals, near frontal standing, crown at 3% height soles at 98%, centered with transparent side margins. Restrained detailed watercolor fantasy illustration. Genuine transparent alpha, NO background, NO floor, NO gradients, NO glow, no letters, no European shirt/vest/trousers/boots. Match reference's anatomical scale rather than making a smaller head or a taller elongated body.
+```
+
+## サヨ・通常
+
+新ミオ・新レンを参照。保存先 `DocRoot/images/sayo-normal.png`。
+
+```text
+Use case illustration-story. Create new full-body transparent game sprite, SAYO, female 23-year-old keeper of a coastal shrine's homecoming-message registry in a Japanese fantasy port. The two supplied images are style and proportion references only. Same watercolor and pencil style, subdued warm palette, EXACT same adult head size and head-to-body ratio (about seven heads tall) and same crown and sandal baseline. Distinct identity: long charcoal-black hair tied into a single low braid over right shoulder, muted plum eyes, composed friendly expression with a hint of dry humor. Wears pale cream Japanese kosode, muted dusty plum haori, charcoal hakama skirt, tabi and straw sandals. Carries a small bundle of wooden NAME TAGS tied with pale red thread, tiny bell at obi, no readable text. Hands calmly holding tags at waist. Full-body almost front standing silhouette, crown at 3% of canvas height and sandal soles at 98%, centered. No enormous sleeves, no weapons, no extravagant ornamentation. GENUINELY TRANSPARENT alpha background, no backdrop, no gradient, no floor, no outer glow or painted shadow, no typography. Match the references' rendering and natural young adult proportions, not chibi.
+```
+
+## ミオ・笑顔
+
+新ミオ通常を編集対象として使用。保存先 `DocRoot/images/mio-smile.png`。
+
+```text
+Use case: identity-preserve. Edit the supplied MIO reference into a NEW full-body smiling POSE VARIANT for the same Japanese coastal fantasy visual novel. Preserve her identity, short dark brown bob with rust-red hair ribbon, brown eyes, adult proportions about seven to seven-and-a-half heads tall, watercolor and fine textured pencil style, ivory kosode with pale wave design, muted sea-green wave-pattern haori, dark indigo hakama skirt, tabi and straw sandals, brass key at obi. Requested expressive change: warm visible gentle smile, lift one relaxed hand lightly toward the corner of her mouth, fingers naturally curved and not covering her smile; turn her torso and shoulders slightly to a three-quarter angle and give her head a tiny friendly tilt toward viewer, while maintaining eye contact. Other hand rests loosely near waist. A natural affectionate smiling gesture, subtle rather than theatrical, no exaggerated laugh. Redraw the WHOLE character for this pose, including sleeves, fabric folds, arms and silhouette. Do not merely patch facial pixels or keep hands together at waist. Keep the same overall standing scale, head size and ground baseline, complete figure from crown to sandal soles, canvas 1024x1536 portrait with centered figure inside middle 68% width; crown near y=15, soles near y=1520. No cropped elbows, fingers or feet. Genuine transparent alpha background. No scenery, floor, shadow, glow, gradient, text, watermark, duplicated limbs or extra fingers.
+```
+
+笑顔に合う仕草を付けるため、片手を軽く口元へ寄せ、体と肩を少し斜めに向けた全身差分を制作。袖・腕・衣服のひだ・輪郭もポーズに合わせて描き直す。生成画像全体を縦横比と透過を保って規格寸法へ整え、ゲームの `smile` 画像として差し替える。顔だけを合成した旧差分は置き換える。
+
+## 朝霧の港
+
+参照画像なし。保存先 `DocRoot/images/town-morning.jpg`。
+
+```text
+Use case illustration-story. Final background painting for a Japanese coastal fantasy visual novel, vertical 9:16 composition, no people, no text. Dawn mist over a small sheltered harbor named Shiomachi. Foreground broad worn stone steps descend toward water at low tide, a very small star-shaped tidal mark incised on one lower step, rope safety boundary higher on bank. Wooden Japanese houses with gray tiled roofs, small roadside tide shrine with paper shide and wooden message tags on the left, moored wooden sailing boats and fishing nets, distant stone-based Japanese timber beacon tower on headland across the inlet. Gentle real magical quality in pale gold mist, subtle not spectacular. Soft hand-painted watercolor, fine textured pencil outlines, muted sea greens, cream and warm browns, detailed charming lived-in setting. Upper half holds buildings, harbor and headland; lower quarter simple stone pavement and steps suitable behind a dialogue window. Natural perspective, no European village buildings, no cars, no electric fixtures, no modern ships. Portrait background at least 1422px tall.
+```
+
+## 夕暮れの入江と灯楼
+
+参照画像なし。保存先 `DocRoot/images/lighthouse-dusk.jpg`。
+
+```text
+Use case illustration-story. Vertical 9:16 watercolor and pencil background painting for a gentle Japanese coastal fantasy visual novel. No people, no letters. Evening at the harbor of Shiomachi: wide stone quayside foreground, white rope marking waiting boundary, wooden baskets and mooring rope unobtrusively at edge, calm inlet reflecting amber lamps. A returning wooden sailing ship at middle distance entering safe harbor, tiled Japanese wooden village roofs on left, on rocky headland to right a tall traditional Japanese timber beacon tower on a stone foundation with open glazed lantern chamber and golden magical return beacon, turning mirror light softly reaching across subtle mist. Same world as a peaceful old Japanese fishing port, not a shrine battle or European lighthouse. Soft textured watercolor, fine pencil detail, warm cream twilight, indigo blue sea and muted sea green, dusky pink sky. Upper half includes beacon, ship and port so key landmarks remain visible above dialogue; lower quarter calm stone pavement. Natural grounded architecture, restrained magic, no electric lights or steamships. Portrait at least 1422px high.
+```
