@@ -54,6 +54,42 @@ StoryWalkScenario.register({
     "part_012": {
       "status": "published",
       "file": "parts/part_012.js"
+    },
+    "part_013": {
+      "status": "planned"
+    },
+    "part_014": {
+      "status": "planned"
+    },
+    "part_015": {
+      "status": "planned"
+    },
+    "part_016": {
+      "status": "planned"
+    },
+    "part_017": {
+      "status": "planned"
+    },
+    "part_018": {
+      "status": "planned"
+    },
+    "part_019": {
+      "status": "planned"
+    },
+    "part_020": {
+      "status": "planned"
+    },
+    "part_021": {
+      "status": "planned"
+    },
+    "part_022": {
+      "status": "planned"
+    },
+    "part_023": {
+      "status": "planned"
+    },
+    "part_024": {
+      "status": "planned"
     }
   }
 });

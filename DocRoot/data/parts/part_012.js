@@ -186,8 +186,23 @@ StoryWalkScenario.register({
     },
     {
       "id": "ending",
-      "type": "end",
+      "type": "dialogue",
+      "speaker": null,
       "text": "結末「待つ人の星」\nレン、サヨと古帳面を読み、帰港の知らせを待つ人々の仕事を受け継いだ。"
+    },
+    {
+      "id": "end_choice",
+      "type": "choice",
+      "options": [
+        {
+          "text": "レンと別の頁を比べ、空けた一字を調べる",
+          "next": "part_023"
+        },
+        {
+          "text": "サヨと夕方の知らせを渡す場所を見て回る",
+          "next": "part_024"
+        }
+      ]
     }
   ]
 });

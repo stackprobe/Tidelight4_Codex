@@ -143,8 +143,23 @@ StoryWalkScenario.register({
     },
     {
       "id": "ending",
-      "type": "end",
+      "type": "dialogue",
+      "speaker": null,
       "text": "結末「同じ灯を見ている」\nミオと初めての主当番を支え合い、明日も同じ灯を見る約束をした。"
+    },
+    {
+      "id": "end_choice",
+      "type": "choice",
+      "options": [
+        {
+          "text": "明日、ミオと戸の留め金を点検する",
+          "next": "part_013"
+        },
+        {
+          "text": "港へ下り、船から帰り灯がどう見えたか聞く",
+          "next": "part_014"
+        }
+      ]
     }
   ]
 });

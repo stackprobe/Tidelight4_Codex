@@ -150,8 +150,23 @@ StoryWalkScenario.register({
     },
     {
       "id": "ending",
-      "type": "end",
+      "type": "dialogue",
+      "speaker": null,
       "text": "結末「陸に残る線」\nレン、サヨと乾いた道から測り、潮の下の星を陸へつなぐ図を残した。"
+    },
+    {
+      "id": "end_choice",
+      "type": "choice",
+      "options": [
+        {
+          "text": "次の干潮に、レンと石柱から測り直す",
+          "next": "part_021"
+        },
+        {
+          "text": "サヨと祠へ図を届け、陸からの道を確かめる",
+          "next": "part_022"
+        }
+      ]
     }
   ]
 });

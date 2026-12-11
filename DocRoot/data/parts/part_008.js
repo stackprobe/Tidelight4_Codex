@@ -143,8 +143,23 @@ StoryWalkScenario.register({
     },
     {
       "id": "ending",
-      "type": "end",
+      "type": "dialogue",
+      "speaker": null,
       "text": "結末「余白の航跡」\nレンと不確かな点も残した観測記録を作り、次の凪の日を約束した。"
+    },
+    {
+      "id": "end_choice",
+      "type": "choice",
+      "options": [
+        {
+          "text": "船役に霧の中で見えた目印を聞く",
+          "next": "part_015"
+        },
+        {
+          "text": "レンと二つの観測場所の見通しを比べる",
+          "next": "part_016"
+        }
+      ]
     }
   ]
 });

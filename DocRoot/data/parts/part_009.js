@@ -168,8 +168,23 @@ StoryWalkScenario.register({
     },
     {
       "id": "ending",
-      "type": "end",
+      "type": "dialogue",
+      "speaker": null,
       "text": "結末「おかえりの声」\nレン、サヨと帰りの船を迎え、岬へ届ける月待ち草を受け取った。"
+    },
+    {
+      "id": "end_choice",
+      "type": "choice",
+      "options": [
+        {
+          "text": "明日、レンと月待ち草を岬へ運ぶ",
+          "next": "part_017"
+        },
+        {
+          "text": "サヨを追い、帰港の知らせを届ける手伝いをする",
+          "next": "part_018"
+        }
+      ]
     }
   ]
 });

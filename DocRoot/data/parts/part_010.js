@@ -168,8 +168,23 @@ StoryWalkScenario.register({
     },
     {
       "id": "ending",
-      "type": "end",
+      "type": "dialogue",
+      "speaker": null,
       "text": "結末「海図にない深さ」\nレン、サヨと記録を確かめ、港の当直へ再測量の問いを渡した。"
+    },
+    {
+      "id": "end_choice",
+      "type": "choice",
+      "options": [
+        {
+          "text": "明朝、測り役の陸からの観測を手伝う",
+          "next": "part_019"
+        },
+        {
+          "text": "レンと旧図の水深の測り方を帳面で調べる",
+          "next": "part_020"
+        }
+      ]
     }
   ]
 });
