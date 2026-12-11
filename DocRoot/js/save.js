@@ -2,7 +2,7 @@ const StoryWalkSave = (() => {
   "use strict";
 
   const canSave = location.protocol === "http:" || location.protocol === "https:";
-  const key = "tidelight2";
+  const key = "tidelight4_Codex";
 
   function readSave() {
     if (!canSave) return null;
