@@ -52,3 +52,11 @@
 実行用の `images/mio-smile.png` を置き換えたため、既存の `smile` 指定で新しい全身ポーズへ切り替わる。画像切替は既存の全身クロスフェードを使用する。画像規格の検証と全10経路・236会話・280保存地点の再開テストを再実行し、いずれも成功した。
 
 node tools/validate.mjs で全画像の規格と参照を検証。ブラウザの目視確認は内蔵ブラウザのローカル接続タイムアウト、Chromeの現在URL判定失敗で実施できなかった。画像単体と立ち絵比較の目視確認、および簡易DOM上の全経路・全会話の保存再開テストを実施した。
+
+## 記録小屋の朝（part_031）
+
+| 背景 ID | 編集用 PNG | 実行用画像 | 保存寸法・形式 |
+| --- | --- | --- | --- |
+| record_hut_morning | assets-source/images/record-hut-morning.png | DocRoot/images/record-hut-morning.jpg | 800×1422px・JPEG |
+
+朝の港（DocRoot/images/town-morning.jpg）を参照して制作。戸口から差す朝の光と、帳面を広げる机、戸外の敷石を描いた背景。part_031 の第2場面で、戸口の光に便箋の写しを透かす場面に使う。
