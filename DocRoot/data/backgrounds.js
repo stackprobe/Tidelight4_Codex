@@ -30,6 +30,11 @@ StoryWalkScenario.register({
       "file": "images/flowerbed-wall-corner-morning.jpg",
       "description": "花壇の祠寄りの角、板塀の柱と欠き込みが二つある低い石壁",
       "fit": "cover"
+    },
+    "slope_junction_dusk": {
+      "file": "images/slope-junction-dusk.jpg",
+      "description": "夕暮れの坂の辻、板塀沿いの腰掛けと表坂、苔の石垣へ折れる脇道",
+      "fit": "cover"
     }
   }
 });

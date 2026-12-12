@@ -70,3 +70,11 @@ node tools/validate.mjs で全画像の規格と参照を検証。ブラウザ�
 | flowerbed_wall_corner_morning | assets-source/images/flowerbed-wall-corner-morning.png | DocRoot/images/flowerbed-wall-corner-morning.jpg | 800×1422px・JPEG | 花壇の祠寄りの角。白い敷石が隠れる帰りの視点と、低い石壁の二つの欠き込みを調べる場面。 |
 
 朝の港（DocRoot/images/town-morning.jpg）を3点の制作参照に使用し、祠の棚には記録小屋の朝（DocRoot/images/record-hut-morning.jpg）も参照に使用した。
+
+## 坂の辻の夕暮れ（part_030）
+
+| 背景 ID | 編集用 PNG | 実行用画像 | 保存寸法・形式 | 使用場面 |
+| --- | --- | --- | --- | --- |
+| slope_junction_dusk | assets-source/images/slope-junction-dusk.png | DocRoot/images/slope-junction-dusk.jpg | 800×1422px・JPEG | 冒頭と岸壁から帰った場面の坂の辻。 |
+
+夕暮れの灯楼（DocRoot/images/lighthouse-dusk.jpg）を参照して制作。海を遮る板塀、知らせを置く腰掛け、表坂と荷置き場裏へ折れる苔の角への入口を描いた。
