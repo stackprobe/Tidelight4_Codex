@@ -15,6 +15,21 @@ StoryWalkScenario.register({
       "file": "images/record-hut-morning.jpg",
       "description": "朝の光が差し込む板壁の記録小屋、帳面を広げる机と荷置き場へ開いた戸口",
       "fit": "cover"
+    },
+    "tide_shrine_shelf_morning": {
+      "file": "images/tide-shrine-shelf-morning.jpg",
+      "description": "朝の潮の祠の内側、測量図を広げた棚と戸口脇の硝子窓",
+      "fit": "cover"
+    },
+    "tide_shrine_lane_morning": {
+      "file": "images/tide-shrine-lane-morning.jpg",
+      "description": "祠の脇窓に沿う乾いた道、板塀の二つの切れ目と白い敷石",
+      "fit": "cover"
+    },
+    "flowerbed_wall_corner_morning": {
+      "file": "images/flowerbed-wall-corner-morning.jpg",
+      "description": "花壇の祠寄りの角、板塀の柱と欠き込みが二つある低い石壁",
+      "fit": "cover"
     }
   }
 });

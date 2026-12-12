@@ -60,3 +60,13 @@ node tools/validate.mjs で全画像の規格と参照を検証。ブラウザ�
 | record_hut_morning | assets-source/images/record-hut-morning.png | DocRoot/images/record-hut-morning.jpg | 800×1422px・JPEG |
 
 朝の港（DocRoot/images/town-morning.jpg）を参照して制作。戸口から差す朝の光と、帳面を広げる机、戸外の敷石を描いた背景。part_031 の第2場面で、戸口の光に便箋の写しを透かす場面に使う。
+
+## 潮の祠と花壇への道（part_022）
+
+| 背景 ID | 編集用 PNG | 実行用画像 | 保存寸法・形式 | 使用場面 |
+| --- | --- | --- | --- | --- |
+| tide_shrine_shelf_morning | assets-source/images/tide-shrine-shelf-morning.png | DocRoot/images/tide-shrine-shelf-morning.jpg | 800×1422px・JPEG | 潮の祠の内部。サヨが測量図の写しを受け取り、ここに預かる場面。 |
+| tide_shrine_lane_morning | assets-source/images/tide-shrine-lane-morning.png | DocRoot/images/tide-shrine-lane-morning.jpg | 800×1422px・JPEG | 祠の戸口から、板塀の二つの切れ目と、脇窓の下から見える白い敷石を確かめる場面。 |
+| flowerbed_wall_corner_morning | assets-source/images/flowerbed-wall-corner-morning.png | DocRoot/images/flowerbed-wall-corner-morning.jpg | 800×1422px・JPEG | 花壇の祠寄りの角。白い敷石が隠れる帰りの視点と、低い石壁の二つの欠き込みを調べる場面。 |
+
+朝の港（DocRoot/images/town-morning.jpg）を3点の制作参照に使用し、祠の棚には記録小屋の朝（DocRoot/images/record-hut-morning.jpg）も参照に使用した。
