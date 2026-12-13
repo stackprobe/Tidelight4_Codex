@@ -118,3 +118,11 @@ node tools/validate.mjs で全画像の規格と参照を検証。ブラウザ�
 | harbor_fence_view_dusk | assets-source/images/harbor-fence-view-dusk.png | DocRoot/images/harbor-fence-view-dusk.jpg | 800×1422px・JPEG | レンと板塀際の横長の敷石に着いてから二択まで。 |
 
 制作参照は港の古い石段の夕暮れ（DocRoot/images/harbor-stone-steps-dusk.jpg）と坂の辻の夕暮れ（DocRoot/images/slope-junction-dusk.jpg）。板塀の横木の便箋、柱脚の横長の敷石、欠け角の石柱と潮結びを同じ視点に収める構図。便箋の文面は本文で表示する。
+
+## 表坂の名札の家の炊事場（part_071）
+
+| 背景 ID | 編集用 PNG | 実行用画像 | 保存寸法・形式 | 使用場面 |
+| --- | --- | --- | --- | --- |
+| slope_house_hearth_dusk | assets-source/images/slope-house-hearth-dusk.png | DocRoot/images/slope-house-hearth-dusk.jpg | 800×1422px・JPEG | 名札の家の敷居から釜のそばへ進み、知らせを伝えて板端で書き置きを作る全編。 |
+
+制作参照は灯守の家の土間の宵（DocRoot/images/keeper-house-doma-dusk.jpg）と坂の辻の夕暮れ（DocRoot/images/slope-junction-dusk.jpg）。戸口の灯皿、真鍮の掛け金がある小窓、奥の釜と乾いた板端を見渡す構図。

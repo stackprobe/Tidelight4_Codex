@@ -60,6 +60,11 @@ StoryWalkScenario.register({
       "file": "images/record-hut-dusk.jpg",
       "description": "曇りの夕方の記録小屋、見取図を照らす灯皿と荷置き場へ続く敷石が見える戸口",
       "fit": "cover"
+    },
+    "slope_house_hearth_dusk": {
+      "file": "images/slope-house-hearth-dusk.jpg",
+      "description": "夕暮れの表坂の名札の家、灯皿のある戸口と真鍮の掛け金の小窓、土間の奥の釜と板端",
+      "fit": "cover"
     }
   }
 });
