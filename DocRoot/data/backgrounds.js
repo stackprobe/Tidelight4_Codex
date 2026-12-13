@@ -35,6 +35,11 @@ StoryWalkScenario.register({
       "file": "images/slope-junction-dusk.jpg",
       "description": "夕暮れの坂の辻、板塀沿いの腰掛けと表坂、苔の石垣へ折れる脇道",
       "fit": "cover"
+    },
+    "flowerbed_cart_road_morning": {
+      "file": "images/flowerbed-cart-road-morning.jpg",
+      "description": "昼前の表道、荷車の轍と、板塀の柱脇に二つの欠き込みがある低い石壁",
+      "fit": "cover"
     }
   }
 });

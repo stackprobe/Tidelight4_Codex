@@ -78,3 +78,11 @@ node tools/validate.mjs で全画像の規格と参照を検証。ブラウザ�
 | slope_junction_dusk | assets-source/images/slope-junction-dusk.png | DocRoot/images/slope-junction-dusk.jpg | 800×1422px・JPEG | 冒頭と岸壁から帰った場面の坂の辻。 |
 
 夕暮れの灯楼（DocRoot/images/lighthouse-dusk.jpg）を参照して制作。海を遮る板塀、知らせを置く腰掛け、表坂と荷置き場裏へ折れる苔の角への入口を描いた。
+
+## 花壇の表道の朝（part_038）
+
+| 背景 ID | 編集用 PNG | 実行用画像 | 保存寸法・形式 | 使用場面 |
+| --- | --- | --- | --- | --- |
+| flowerbed_cart_road_morning | assets-source/images/flowerbed-cart-road-morning.png | DocRoot/images/flowerbed-cart-road-morning.jpg | 800×1422px・JPEG | 花壇の外縁から回った表道。轍の外から石壁の欠き込みを調べ、荷渡しを見届ける場面。 |
+
+花壇の祠寄りの角（DocRoot/images/flowerbed-wall-corner-morning.jpg）を参照し、同じ板塀の柱と石壁を表道側から描いた背景。
