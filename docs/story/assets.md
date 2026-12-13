@@ -94,3 +94,11 @@ node tools/validate.mjs で全画像の規格と参照を検証。ブラウザ�
 | keeper_house_doma_dusk | assets-source/images/keeper-house-doma-dusk.png | DocRoot/images/keeper-house-doma-dusk.jpg | 800×1422px・JPEG | ミオの祖父の家で修繕控えの聞き取りをし、敷石の継ぎ目から出る水を確かめる場面。 |
 
 制作参照は坂の辻の夕暮れ（DocRoot/images/slope-junction-dusk.jpg）と記録小屋の朝（DocRoot/images/record-hut-morning.jpg）。灯皿の明かり、半開きの木戸、敷居の内側の乾いた石と、継ぎ目に残る細い水の光を描く。
+
+## 港の古い石段の夕暮れ（part_021）
+
+| 背景 ID | 編集用 PNG | 実行用画像 | 保存寸法・形式 | 使用場面 |
+| --- | --- | --- | --- | --- |
+| harbor_stone_steps_dusk | assets-source/images/harbor-stone-steps-dusk.png | DocRoot/images/harbor-stone-steps-dusk.jpg | 800×1422px・JPEG | 夕方の干潮に、古い石段を見下ろす乾いた道でレンと測り直す全編。 |
+
+制作参照は朝の港（DocRoot/images/town-morning.jpg）と夕暮れの灯楼（DocRoot/images/lighthouse-dusk.jpg）。欠け角のある柱と花壇寄りの柱、潮結びのある段石、継ぎ目と重なる夕方の影を描く。

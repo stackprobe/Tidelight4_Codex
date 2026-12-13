@@ -45,6 +45,11 @@ StoryWalkScenario.register({
       "file": "images/keeper-house-doma-dusk.jpg",
       "description": "宵の灯守の家の土間、灯皿と半開きの木戸、敷石の継ぎ目に残る細い水の光",
       "fit": "cover"
+    },
+    "harbor_stone_steps_dusk": {
+      "file": "images/harbor-stone-steps-dusk.jpg",
+      "description": "夕暮れの干潮に古い石段を見下ろす乾いた敷石道、二本の石柱と段の縁に落ちる影",
+      "fit": "cover"
     }
   }
 });
