@@ -51,6 +51,11 @@ StoryWalkScenario.register({
       "description": "夕暮れの干潮に古い石段を見下ろす乾いた敷石道、二本の石柱と段の縁に落ちる影",
       "fit": "cover"
     },
+    "harbor_fence_view_dusk": {
+      "file": "images/harbor-fence-view-dusk.jpg",
+      "description": "夕暮れの港の板塀際、横木の便箋と横長の敷石、欠け角の石柱の先に見える干潮の石段",
+      "fit": "cover"
+    },
     "record_hut_dusk": {
       "file": "images/record-hut-dusk.jpg",
       "description": "曇りの夕方の記録小屋、見取図を照らす灯皿と荷置き場へ続く敷石が見える戸口",

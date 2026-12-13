@@ -110,3 +110,11 @@ node tools/validate.mjs で全画像の規格と参照を検証。ブラウザ�
 | record_hut_dusk | assets-source/images/record-hut-dusk.png | DocRoot/images/record-hut-dusk.jpg | 800×1422px・JPEG | 記録小屋に入ってから二択まで。灯皿のそばで見取図を描き分ける。 |
 
 制作参照は記録小屋の朝（DocRoot/images/record-hut-morning.jpg）と港の古い石段の夕暮れ（DocRoot/images/harbor-stone-steps-dusk.jpg）。板壁と帳面棚、木机、戸口の構図を引き継ぎ、曇りの戸外から差す青灰色の光と、二枚の和紙を照らす灯皿を描く。
+
+## 港の板塀際の夕暮れ（part_065）
+
+| 背景 ID | 編集用 PNG | 実行用画像 | 保存寸法・形式 | 使用場面 |
+| --- | --- | --- | --- | --- |
+| harbor_fence_view_dusk | assets-source/images/harbor-fence-view-dusk.png | DocRoot/images/harbor-fence-view-dusk.jpg | 800×1422px・JPEG | レンと板塀際の横長の敷石に着いてから二択まで。 |
+
+制作参照は港の古い石段の夕暮れ（DocRoot/images/harbor-stone-steps-dusk.jpg）と坂の辻の夕暮れ（DocRoot/images/slope-junction-dusk.jpg）。板塀の横木の便箋、柱脚の横長の敷石、欠け角の石柱と潮結びを同じ視点に収める構図。便箋の文面は本文で表示する。
