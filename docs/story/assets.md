@@ -102,3 +102,11 @@ node tools/validate.mjs で全画像の規格と参照を検証。ブラウザ�
 | harbor_stone_steps_dusk | assets-source/images/harbor-stone-steps-dusk.png | DocRoot/images/harbor-stone-steps-dusk.jpg | 800×1422px・JPEG | 夕方の干潮に、古い石段を見下ろす乾いた道でレンと測り直す全編。 |
 
 制作参照は朝の港（DocRoot/images/town-morning.jpg）と夕暮れの灯楼（DocRoot/images/lighthouse-dusk.jpg）。欠け角のある柱と花壇寄りの柱、潮結びのある段石、継ぎ目と重なる夕方の影を描く。
+
+## 曇りの夕方の記録小屋（part_066）
+
+| 背景 ID | 編集用 PNG | 実行用画像 | 保存寸法・形式 | 使用場面 |
+| --- | --- | --- | --- | --- |
+| record_hut_dusk | assets-source/images/record-hut-dusk.png | DocRoot/images/record-hut-dusk.jpg | 800×1422px・JPEG | 記録小屋に入ってから二択まで。灯皿のそばで見取図を描き分ける。 |
+
+制作参照は記録小屋の朝（DocRoot/images/record-hut-morning.jpg）と港の古い石段の夕暮れ（DocRoot/images/harbor-stone-steps-dusk.jpg）。板壁と帳面棚、木机、戸口の構図を引き継ぎ、曇りの戸外から差す青灰色の光と、二枚の和紙を照らす灯皿を描く。
