@@ -86,3 +86,11 @@ node tools/validate.mjs で全画像の規格と参照を検証。ブラウザ�
 | flowerbed_cart_road_morning | assets-source/images/flowerbed-cart-road-morning.png | DocRoot/images/flowerbed-cart-road-morning.jpg | 800×1422px・JPEG | 花壇の外縁から回った表道。轍の外から石壁の欠き込みを調べ、荷渡しを見届ける場面。 |
 
 花壇の祠寄りの角（DocRoot/images/flowerbed-wall-corner-morning.jpg）を参照し、同じ板塀の柱と石壁を表道側から描いた背景。
+
+## 灯守の家の土間の宵（part_032）
+
+| 背景 ID | 編集用 PNG | 実行用画像 | 保存寸法・形式 | 使用場面 |
+| --- | --- | --- | --- | --- |
+| keeper_house_doma_dusk | assets-source/images/keeper-house-doma-dusk.png | DocRoot/images/keeper-house-doma-dusk.jpg | 800×1422px・JPEG | ミオの祖父の家で修繕控えの聞き取りをし、敷石の継ぎ目から出る水を確かめる場面。 |
+
+制作参照は坂の辻の夕暮れ（DocRoot/images/slope-junction-dusk.jpg）と記録小屋の朝（DocRoot/images/record-hut-morning.jpg）。灯皿の明かり、半開きの木戸、敷居の内側の乾いた石と、継ぎ目に残る細い水の光を描く。

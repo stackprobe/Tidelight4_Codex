@@ -40,6 +40,11 @@ StoryWalkScenario.register({
       "file": "images/flowerbed-cart-road-morning.jpg",
       "description": "昼前の表道、荷車の轍と、板塀の柱脇に二つの欠き込みがある低い石壁",
       "fit": "cover"
+    },
+    "keeper_house_doma_dusk": {
+      "file": "images/keeper-house-doma-dusk.jpg",
+      "description": "宵の灯守の家の土間、灯皿と半開きの木戸、敷石の継ぎ目に残る細い水の光",
+      "fit": "cover"
     }
   }
 });
