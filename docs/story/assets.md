@@ -126,3 +126,11 @@ node tools/validate.mjs で全画像の規格と参照を検証。ブラウザ�
 | slope_house_hearth_dusk | assets-source/images/slope-house-hearth-dusk.png | DocRoot/images/slope-house-hearth-dusk.jpg | 800×1422px・JPEG | 名札の家の敷居から釜のそばへ進み、知らせを伝えて板端で書き置きを作る全編。 |
 
 制作参照は灯守の家の土間の宵（DocRoot/images/keeper-house-doma-dusk.jpg）と坂の辻の夕暮れ（DocRoot/images/slope-junction-dusk.jpg）。戸口の灯皿、真鍮の掛け金がある小窓、奥の釜と乾いた板端を見渡す構図。
+
+## 声渡し場の夕暮れ（part_073）
+
+| 背景 ID | 編集用 PNG | 実行用画像 | 保存寸法・形式 | 使用場面 |
+| --- | --- | --- | --- | --- |
+| voice_relay_quay_dusk | assets-source/images/voice-relay-quay-dusk.png | DocRoot/images/voice-relay-quay-dusk.jpg | 800×1422px・JPEG | part_073。奥の板敷きに面した軒を出た主人公が椀を預かる場面から、声渡し場で白布の見える敷石を見つけ、二択を迎えるまで。 |
+
+制作参照は夕暮れの灯楼（DocRoot/images/lighthouse-dusk.jpg）と港の板塀際の夕暮れ（DocRoot/images/harbor-fence-view-dusk.jpg）。木椀の棚、柱脚の横長の敷石、積み荷の角から入江へ抜ける細い視界を描く。白布とそれを持つ指は本文で示す。

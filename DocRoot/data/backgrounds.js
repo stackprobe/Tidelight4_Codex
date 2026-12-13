@@ -65,6 +65,11 @@ StoryWalkScenario.register({
       "file": "images/slope-house-hearth-dusk.jpg",
       "description": "夕暮れの表坂の名札の家、灯皿のある戸口と真鍮の掛け金の小窓、土間の奥の釜と板端",
       "fit": "cover"
+    },
+    "voice_relay_quay_dusk": {
+      "file": "images/voice-relay-quay-dusk.jpg",
+      "description": "夕暮れの声渡し場、木椀の棚と横長の敷石、柱と積み荷の間にのぞく入江",
+      "fit": "cover"
     }
   }
 });
