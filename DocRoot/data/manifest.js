@@ -342,7 +342,8 @@ StoryWalkScenario.register({
       "file": "parts/part_093.js"
     },
     "part_094": {
-      "status": "planned"
+      "status": "published",
+      "file": "parts/part_094.js"
     },
     "part_095": {
       "status": "planned"
@@ -390,6 +391,12 @@ StoryWalkScenario.register({
       "status": "planned"
     },
     "part_110": {
+      "status": "planned"
+    },
+    "part_111": {
+      "status": "planned"
+    },
+    "part_112": {
       "status": "planned"
     }
   }
