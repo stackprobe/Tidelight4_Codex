@@ -134,3 +134,11 @@ node tools/validate.mjs で全画像の規格と参照を検証。ブラウザ�
 | voice_relay_quay_dusk | assets-source/images/voice-relay-quay-dusk.png | DocRoot/images/voice-relay-quay-dusk.jpg | 800×1422px・JPEG | part_073。奥の板敷きに面した軒を出た主人公が椀を預かる場面から、声渡し場で白布の見える敷石を見つけ、二択を迎えるまで。 |
 
 制作参照は夕暮れの灯楼（DocRoot/images/lighthouse-dusk.jpg）と港の板塀際の夕暮れ（DocRoot/images/harbor-fence-view-dusk.jpg）。木椀の棚、柱脚の横長の敷石、積み荷の角から入江へ抜ける細い視界を描く。白布とそれを持つ指は本文で示す。
+
+## 坂上の家の板塀の角（part_064）
+
+| 背景 ID | 編集用 PNG | 実行用画像 | 保存寸法・形式 | 使用場面 |
+| --- | --- | --- | --- | --- |
+| slope_house_corner_dusk | assets-source/images/slope-house-corner-dusk.png | DocRoot/images/slope-house-corner-dusk.jpg | 800×1422px・JPEG | 冒頭の板塀の角と、表坂と裏の小路から書き置きの見え方を確かめる場面。 |
+
+制作参照は表坂の名札の家の炊事場（DocRoot/images/slope-house-hearth-dusk.jpg）と坂の辻の夕暮れ（DocRoot/images/slope-junction-dusk.jpg）。戸柱脇の板、井戸へ折れる小路、濡れ跡を避けて立てる乾いた敷石と、浅いくぼみに映る灯皿の火を描く。書き置きの文面は本文で表示し、土間の場面には既存の `slope_house_hearth_dusk` を使う。

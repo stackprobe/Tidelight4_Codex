@@ -70,6 +70,11 @@ StoryWalkScenario.register({
       "file": "images/voice-relay-quay-dusk.jpg",
       "description": "夕暮れの声渡し場、木椀の棚と横長の敷石、柱と積み荷の間にのぞく入江",
       "fit": "cover"
+    },
+    "slope_house_corner_dusk": {
+      "file": "images/slope-house-corner-dusk.jpg",
+      "description": "夕暮れの坂上の家の板塀の角、表坂から見える戸口と井戸へ折れる小路、敷石に残る丸い濡れ跡",
+      "fit": "cover"
     }
   }
 });
